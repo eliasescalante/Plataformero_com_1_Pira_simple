@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cu82qc2xvvjyh"]
+
+[ext_resource type="Script" uid="uid://kihb4ys30sa0" path="res://src/scenes/entities/Enemies/enemie.gd" id="1_0jvvl"]
+[ext_resource type="Texture2D" uid="uid://bfprgkuq7mpj7" path="res://icon.svg" id="1_2f8y2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0jvvl"]
+size = Vector2(29, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sdg7f"]
+size = Vector2(34, 32)
+
+[node name="Enemie" type="CharacterBody2D" unique_id=22502143 groups=["enemigo"]]
+script = ExtResource("1_0jvvl")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=252334320]
+modulate = Color(0.6509804, 0.22352941, 0.3019608, 1)
+scale = Vector2(0.25, 0.2421875)
+texture = ExtResource("1_2f8y2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=906888085]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_0jvvl")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=2034804452]
+target_position = Vector2(-29, 20)
+
+[node name="RayCast2D2" type="RayCast2D" parent="." unique_id=1707458858]
+target_position = Vector2(25, 21)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=255052198]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1614395527]
+shape = SubResource("RectangleShape2D_sdg7f")
+debug_color = Color(0.7094292, 0.30076072, 0.94868773, 0.41960785)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

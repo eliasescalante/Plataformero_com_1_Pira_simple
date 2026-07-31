@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ci7dlmqtgmnwg"]
+
+[ext_resource type="Script" uid="uid://clfpqsvj6i5ce" path="res://src/scenes/Main_Menu/main.gd" id="1_mwwak"]
+
+[node name="Main" type="Node2D" unique_id=1168804601]
+script = ExtResource("1_mwwak")
+
+[node name="bg" type="ColorRect" parent="." unique_id=1364055499]
+offset_left = -116.0
+offset_top = -68.0
+offset_right = 1379.0
+offset_bottom = 757.0
+
+[node name="Button" type="Button" parent="." unique_id=1051403263]
+offset_left = 417.0
+offset_top = 377.0
+offset_right = 760.0
+offset_bottom = 496.0
+theme_override_font_sizes/font_size = 60
+text = "JUGAR"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

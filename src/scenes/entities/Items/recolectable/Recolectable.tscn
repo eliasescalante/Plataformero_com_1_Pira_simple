@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://b3ob0swhelb2e"]
+
+[ext_resource type="Script" uid="uid://dtjfgt3j7jkji" path="res://src/scenes/entities/Items/recolectable/recolectable.gd" id="1_lxlcq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2vrcv"]
+size = Vector2(41, 41)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lxlcq"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 98, 0)
+
+[node name="Recolectable" type="Area2D" unique_id=1839368077 groups=["item"]]
+script = ExtResource("1_lxlcq")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1505726394]
+offset_left = -22.0
+offset_top = -19.0
+offset_right = 18.0
+offset_bottom = 21.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2006628001]
+position = Vector2(-2.5, 0.5)
+shape = SubResource("RectangleShape2D_2vrcv")
+debug_color = Color(0.88592863, 0.16315562, 0.7099711, 0.41960785)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1230494168]
+emitting = false
+amount = 50
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_lxlcq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

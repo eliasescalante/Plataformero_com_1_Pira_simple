@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://depkoegt2dfeb"]
+
+[ext_resource type="PackedScene" uid="uid://b0b2syfkhf02g" path="res://src/scenes/entities/Player/Player.tscn" id="1_0y6va"]
+[ext_resource type="Script" uid="uid://b8dq5016qj787" path="res://src/scenes/Levels/Level_test/level_test.gd" id="1_04a6t"]
+[ext_resource type="PackedScene" uid="uid://cu82qc2xvvjyh" path="res://src/scenes/entities/Enemies/Enemie.tscn" id="2_ac0ve"]
+[ext_resource type="PackedScene" uid="uid://b3ob0swhelb2e" path="res://src/scenes/entities/Items/recolectable/Recolectable.tscn" id="3_lvcub"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1kpg3"]
+size = Vector2(169, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ac0ve"]
+size = Vector2(1402, 20)
+
+[node name="LevelTest" type="Node2D" unique_id=521933387]
+script = ExtResource("1_04a6t")
+
+[node name="Plataforma" type="StaticBody2D" parent="." unique_id=1466824155]
+
+[node name="ColorRect" type="ColorRect" parent="Plataforma" unique_id=529526160]
+offset_left = 391.0
+offset_top = 261.0
+offset_right = 561.0
+offset_bottom = 301.0
+color = Color(0.20392157, 0.16862746, 0.54901963, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plataforma" unique_id=580970730]
+position = Vector2(477, 282)
+shape = SubResource("RectangleShape2D_1kpg3")
+debug_color = Color(0.8393374, 0.23473653, 0.75709486, 0.41960785)
+
+[node name="Player" parent="." unique_id=990272341 instance=ExtResource("1_0y6va")]
+position = Vector2(255, 204)
+
+[node name="Enemie" parent="." unique_id=22502143 instance=ExtResource("2_ac0ve")]
+position = Vector2(482, 244)
+
+[node name="Piso" type="StaticBody2D" parent="." unique_id=935777748]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Piso" unique_id=140086922]
+position = Vector2(432, 410)
+shape = SubResource("RectangleShape2D_ac0ve")
+
+[node name="ColorRect" type="ColorRect" parent="Piso" unique_id=164217052]
+offset_left = -271.0
+offset_top = 400.0
+offset_right = 1139.0
+offset_bottom = 440.0
+color = Color(1, 0.3019608, 0.24705882, 1)
+
+[node name="Recolectable" parent="." unique_id=1839368077 instance=ExtResource("3_lvcub")]
+position = Vector2(651, 382)
