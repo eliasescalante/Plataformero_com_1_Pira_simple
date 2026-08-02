@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b8dq5016qj787" path="res://src/scenes/Levels/Level_test/level_test.gd" id="1_04a6t"]
 [ext_resource type="PackedScene" uid="uid://cu82qc2xvvjyh" path="res://src/scenes/entities/Enemies/Enemie.tscn" id="2_ac0ve"]
 [ext_resource type="PackedScene" uid="uid://b3ob0swhelb2e" path="res://src/scenes/entities/Items/recolectable/Recolectable.tscn" id="3_lvcub"]
+[ext_resource type="PackedScene" uid="uid://c4yo1dmpxyxq2" path="res://src/scenes/meta/meta.tscn" id="5_s44xw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1kpg3"]
 size = Vector2(169, 40)
@@ -49,3 +50,9 @@ color = Color(1, 0.3019608, 0.24705882, 1)
 
 [node name="Recolectable" parent="." unique_id=1839368077 instance=ExtResource("3_lvcub")]
 position = Vector2(651, 382)
+
+[node name="Recolectable2" parent="." unique_id=1509553229 instance=ExtResource("3_lvcub")]
+position = Vector2(835, 383)
+
+[node name="Meta" parent="." unique_id=149132200 instance=ExtResource("5_s44xw")]
+position = Vector2(-58, 356)

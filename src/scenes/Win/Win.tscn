@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bfgcl63p3sy0d"]
+
+[ext_resource type="Script" uid="uid://d0diahfwvrcow" path="res://src/scenes/Win/win.gd" id="1_w2xkb"]
+
+[node name="Win" type="Control" unique_id=374437688]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_w2xkb")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1978638711]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -8.0
+offset_right = 1163.0
+offset_bottom = 662.0
+color = Color(0.0035191667, 0.0035191681, 0.0035191672, 1)
+
+[node name="Panel" type="Panel" parent="." unique_id=1971700922]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 69.0
+offset_right = 1032.0
+offset_bottom = 583.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1735386260]
+layout_mode = 0
+offset_right = 917.0
+offset_bottom = 467.0
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1596718683]
+layout_mode = 2
+theme_override_constants/separation = 39
+alignment = 1
+
+[node name="Puntos" type="Label" parent="Panel/VBoxContainer/HBoxContainer" unique_id=1578077988]
+unique_name_in_owner = true
+layout_mode = 2
+text = "dddddd"
+
+[node name="Tiempo" type="Label" parent="Panel/VBoxContainer/HBoxContainer" unique_id=909395621]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ddddddddd"
+
+[node name="Nivel" type="Label" parent="Panel/VBoxContainer/HBoxContainer" unique_id=1899427970]
+unique_name_in_owner = true
+layout_mode = 2
+text = "dddddddddd"

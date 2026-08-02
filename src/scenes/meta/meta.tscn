@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c4yo1dmpxyxq2"]
+
+[ext_resource type="Script" uid="uid://cwal0sc8ysjif" path="res://src/scenes/meta/meta.gd" id="1_h4kew"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_psutr"]
+size = Vector2(41.5, 43)
+
+[node name="Meta" type="Area2D" unique_id=149132200 groups=["meta"]]
+script = ExtResource("1_h4kew")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1027818851]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(1, 0.09803922, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=115078083]
+position = Vector2(20.25, 19.5)
+shape = SubResource("RectangleShape2D_psutr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

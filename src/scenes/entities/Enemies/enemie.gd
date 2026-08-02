@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 #defini mi señal personal dentro del enemigo
 signal danio_al_player(cantidad, posicion_enemigo)
+signal sumar_puntos_enemigo(puntos)
 
 # precargo los dos nodos que voy a usar
 @onready var ray_cast = $RayCast2D
@@ -10,6 +11,7 @@ signal danio_al_player(cantidad, posicion_enemigo)
 
 @export var danio = 1
 @export var vida = 5
+@export var puntos_enemigo = 5
 
 const SPEED = 50.0
 const JUMP_VELOCITY = -400.0
@@ -41,9 +43,8 @@ func recibir_danio(danio):
 	vida -= danio
 	print("enemigo dice: ouch!", vida, " me quedan")
 	if vida <=0:
+		sumar_puntos_enemigo.emit(puntos_enemigo)
 		queue_free()
-	pass
-
 
 #señal
 func _on_area_2d_body_entered(body: Node2D) -> void:

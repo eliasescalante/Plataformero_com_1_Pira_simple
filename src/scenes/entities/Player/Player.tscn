@@ -17,6 +17,8 @@ texture = ExtResource("1_q5qrt")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=913939981]
 zoom = Vector2(2, 2)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=975153821]
 shape = SubResource("RectangleShape2D_bs0l4")

@@ -1,6 +1,7 @@
 extends Area2D
 
 signal sumar_puntos(cantidad)
+signal recolectar_items
 
 @onready var particulas = $GPUParticles2D
 @onready var cuadradito = $ColorRect
@@ -9,24 +10,14 @@ signal sumar_puntos(cantidad)
 
 var recolectado = false
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-
 func _on_body_entered(body: Node2D) -> void:
 	if recolectado:
 			return
 	
 	if body.is_in_group("player"):
 		recolectado = true
-		
 		sumar_puntos.emit(puntos)
+		recolectar_items.emit()
 		
 		print("entro el personaje")
 		cuadradito.hide()
@@ -34,4 +25,3 @@ func _on_body_entered(body: Node2D) -> void:
 		particulas.emitting = true
 		await particulas.finished
 		queue_free()
-	pass # Replace with function body.

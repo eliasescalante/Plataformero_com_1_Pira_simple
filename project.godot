@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="playground 1 - clase 5"
-run/main_scene="uid://depkoegt2dfeb"
+run/main_scene="uid://ci7dlmqtgmnwg"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 boot_splash/bg_color=Color(0.19595307, 0.077806644, 0.05031562, 1)
 config/icon="res://icon.svg"
@@ -37,6 +37,7 @@ bala=""
 player=""
 enemigo=""
 item=""
+meta=""
 
 [input]
 

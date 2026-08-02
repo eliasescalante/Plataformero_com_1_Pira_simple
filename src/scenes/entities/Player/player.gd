@@ -1,12 +1,16 @@
 extends CharacterBody2D
 
+signal perdi
+
 @onready var sprite = $Icon
 @onready var disparo = $Marker2D
+@onready var cam = $Camera2D
+
 
 const BALA = preload("res://src/scenes/entities/Items/bala/bala.tscn")
+const SPEED = 300.0
 
 # variables export
-@export var SPEED = 300.0
 @export var JUMP_VELOCITY = -400.0
 @export var dash_speed = 500
 @export var dash_timer = 0.0
@@ -15,18 +19,30 @@ const BALA = preload("res://src/scenes/entities/Items/bala/bala.tscn")
 @export var golpe = 250.0
 @export var duracion_del_golpe = 0.3
 
-#variables
+#tembleque de la camara
+var shake = 20
+var shake_tiempo = 0.0
+
+#variables para el movimiento
 var doble_jump = false
 var is_dashing = false
 var facing = 1
-
 var tiempo_del_golpe = 0.0
+
 
 func _ready() -> void:
 	GameManager.registrar_player(self)
-
 #core
 func _physics_process(delta: float) -> void:
+	
+	if shake_tiempo > 0:
+		shake_tiempo -= delta
+		
+		cam.offset = Vector2(
+			randf_range(-shake, shake), randf_range(-shake, shake)
+		)
+	else :
+		cam.offset = Vector2.ZERO
 	
 	if tiempo_del_golpe > 0:
 		tiempo_del_golpe -= delta
@@ -110,10 +126,10 @@ func disparar():
 		# la direccion determina hacia donde se dispara la bala de godotin
 		#este metodo obtiene la escena que se instancio y la agrega al arbol de escena como hijo del player
 		get_tree().current_scene.add_child(bala)
-
 func recibir_danio(danio, posicion_enemigo):
 	# IMPEDIR QUE EL PLAYER SE MUEVA DURANTE EL GOLPE
 	vida -= danio
+	sacudir_camara()
 	
 	print("soy el player: ouch!")
 	print("player: me quedan ", vida, " vidas")
@@ -126,6 +142,9 @@ func recibir_danio(danio, posicion_enemigo):
 	
 	# quiero que al morir el personaje se congele todo el juego.
 	if vida <= 0 :
+		perdi.emit()
+		print("perdi!")
 		queue_free()
-	
+func sacudir_camara():
+	shake_tiempo = 0.3
 	pass
