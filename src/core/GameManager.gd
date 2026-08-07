@@ -101,6 +101,7 @@ func recolectar_item():
 	
 	if contador_items >= contar_items():
 		items_recolectados = true
+		await get_tree().create_timer(1.0).timeout
 		ganar_juego()
 
 func jugador_llego_a_la_meta():
@@ -123,8 +124,10 @@ func ganar_juego():
 		tiempos_de_niveles[nivel_actual] = tiempo_nivel
 		puntos_de_niveles[nivel_actual] = puntos_nivel
 		
-		get_tree().change_scene_to_file("res://src/scenes/Win/Win.tscn")
-
+		get_tree().paused = true
+		var win = preload("res://src/scenes/Win/Win.tscn").instantiate()
+		get_tree().current_scene.add_child(win)
+		
 func perder_juego():
-	print("me ejecute")
+	AudioManager.stop_music_level()
 	get_tree().change_scene_to_file("res://src/scenes/Lose/Lose.tscn")

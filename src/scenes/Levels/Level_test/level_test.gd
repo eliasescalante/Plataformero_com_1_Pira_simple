@@ -7,3 +7,5 @@ func _ready() -> void:
 	GameManager.conectar_meta()
 	GameManager.mostrar_hud()
 	GameManager.contar_items()
+	GameManager.iniciar_nivel()
+	AudioManager.play_music_level()

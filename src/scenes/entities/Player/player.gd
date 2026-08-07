@@ -68,13 +68,16 @@ func aplicar_gravedad(delta):
 func saltar():
 	if Input.is_action_just_pressed("saltar") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		AudioManager.play_jump()
 		doble_jump = true
 	if Input.is_action_just_pressed("saltar") and not is_on_floor() and doble_jump==false:
 		velocity.y = JUMP_VELOCITY
+		AudioManager.play_jump()
 		doble_jump=true
 
 	if Input.is_action_just_pressed("saltar") and not is_on_floor() and doble_jump == true:
 		velocity.y = JUMP_VELOCITY
+		AudioManager.play_jump()
 		doble_jump = false
 func movimiento():
 	var direction := Input.get_axis("ui_left", "ui_right")

@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://fv8g3vd8cdfb"]
 
+[ext_resource type="Script" uid="uid://dhdskt4bqnyn2" path="res://src/scenes/Lose/lose.gd" id="1_8eivw"]
+
 [node name="WinLose" type="Node2D" unique_id=1372904653]
+script = ExtResource("1_8eivw")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1033967042]
 offset_left = -119.0

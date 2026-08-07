@@ -15,9 +15,12 @@ font_size = 40
 script = ExtResource("1_s3vmw")
 
 [node name="Panel" type="Panel" parent="." unique_id=329595431]
-offset_left = 5.0
-offset_right = 1145.0
-offset_bottom = 95.0
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -575.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1033523916]
 layout_mode = 0

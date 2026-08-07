@@ -2,21 +2,10 @@
 
 [ext_resource type="Script" uid="uid://d0diahfwvrcow" path="res://src/scenes/Win/win.gd" id="1_w2xkb"]
 
-[node name="Win" type="Control" unique_id=374437688]
-layout_mode = 3
-anchors_preset = 0
+[node name="Win" type="CanvasLayer" unique_id=872197197]
 script = ExtResource("1_w2xkb")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1978638711]
-layout_mode = 0
-offset_left = -6.0
-offset_top = -8.0
-offset_right = 1163.0
-offset_bottom = 662.0
-color = Color(0.0035191667, 0.0035191681, 0.0035191672, 1)
-
 [node name="Panel" type="Panel" parent="." unique_id=1971700922]
-layout_mode = 0
 offset_left = 90.0
 offset_top = 69.0
 offset_right = 1032.0
